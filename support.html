@@ -29,6 +29,7 @@
             <li class="nav-item level-3"><a href="#faq-painel" data-target="faq-painel">Painel Lateral</a></li>
             <li class="nav-item level-3"><a href="#faq-pauta" data-target="faq-pauta">Pauta Virtual</a></li>
             <li class="nav-item level-3"><a href="#faq-processos" data-target="faq-processos">Processos e Votos</a></li>
+            <li class="nav-item level-3"><a href="#faq-formulario" data-target="faq-formulario">Formulário Isolado de Voto</a></li>
             <li class="nav-item level-2"><a href="#contato" data-target="contato">Contato</a></li>
           </ul>
         </nav>
@@ -89,7 +90,7 @@
           <p>Ao identificar um erro, falha de exibição, comportamento inesperado ou qualquer problema técnico no sistema, por favor, reporte com o máximo de detalhes possível:</p>
           <ol>
             <li><strong>Descreva o problema</strong> – o que você estava fazendo, o que esperava que acontecesse e o que aconteceu.</li>
-            <li><strong>Informe o módulo</strong> – qual parte do sistema estava utilizando (Painel Lateral, Pauta Virtual, Módulo de Processos, etc.).</li>
+            <li><strong>Informe o módulo</strong> – qual parte do sistema estava utilizando (Painel Lateral, App de Pauta Virtual, Módulo de Processos, Formulário Isolado de Voto, etc.).</li>
             <li><strong>Indique a data e hora</strong> – isso ajuda a rastrear logs e identificar a causa.</li>
             <li><strong>Anexe uma captura de tela</strong> se possível.</li>
           </ol>
@@ -109,7 +110,7 @@
             <i class="material-icons">chevron_right</i> O que é o Sistema de Sessões?
           </p>
           <div class="faq-answer">
-            <p>É um sistema que auxilia na gestão de sessões de julgamento, permitindo o registro de pautas, votos, participantes e geração de atas e expedientes de forma automatizada.</p>
+            <p>É um sistema que auxilia na gestão de sessões de julgamento, permitindo o registro de pautas, votos, participantes e geração de atas e expedientes de forma automatizada. O sistema é composto por um add-on para o Google Docs (usado pelos secretários) e por um App de Pauta Virtual (usado pelos membros para registrar presença, votar e consultar a pauta).</p>
           </div>
         </div>
 
@@ -118,7 +119,11 @@
             <i class="material-icons">chevron_right</i> Quem pode acessar o sistema?
           </p>
           <div class="faq-answer">
-            <p>O sistema é restrito a membros autorizados, funcionários e demais colaboradores. O acesso é feito via Google Workspace com credenciais institucionais ou por links específicos fornecidos pela administração.</p>
+            <p>O acesso é dividido em duas partes:</p>
+            <ul>
+              <li><strong>Add-on do Google Docs (Painel Lateral, módulos de gestão):</strong> restrito aos usuários definidos no público-alvo do Google Cloud, que são os secretários do SDP. O acesso é feito via Google Workspace com credenciais institucionais.</li>
+              <li><strong>App de Pauta Virtual e Formulário Isolado de Voto:</strong> acessíveis por qualquer pessoa com o link (QR Code ou URL direta). O App é usado pelos membros para registrar presença, votar e consultar a pauta. O Formulário Isolado é acessado pelo link presente no PDF da pauta gerada pelo sistema.</li>
+            </ul>
           </div>
         </div>
 
@@ -127,7 +132,25 @@
             <i class="material-icons">chevron_right</i> O sistema funciona em dispositivos móveis?
           </p>
           <div class="faq-answer">
-            <p>Sim! O App de Pauta Virtual foi desenvolvido para ser responsivo e funciona perfeitamente em smartphones e tablets, com versões para Android e iOS. Você também pode instalar o app na tela inicial do seu dispositivo.</p>
+            <p>Sim! O App de Pauta Virtual foi desenvolvido para ser responsivo e funciona perfeitamente em smartphones e tablets. Ele é um PWA (Progressive Web App), o que significa que pode ser instalado na tela inicial do seu dispositivo e funciona como um aplicativo nativo, inclusive com suporte offline básico para consulta da pauta.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> Posso alterar a data, o órgão ou o tipo de uma sessão já existente?
+          </p>
+          <div class="faq-answer">
+            <p>Depende. Se a sessão já tiver alguma ficha com apuração concluída, o sistema bloqueia a alteração de <strong>Data</strong>, <strong>Órgão</strong> e <strong>Tipo</strong> para preservar a consistência histórica. Os demais campos (local, presidente, secretário) continuam editáveis. Se não houver apuração, a alteração é permitida e os registros de histórico vinculados são atualizados automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> A sincronização do cadastro de membros com o site da OAB é segura?
+          </p>
+          <div class="faq-answer">
+            <p><strong>Atenção:</strong> a sincronização substitui a lista atual de membros pela lista extraída do site oficial da OAB. Se a extração falhar por qualquer motivo (mudança no layout do site, instabilidade, etc.), a lista pode ficar incompleta. Recomenda-se realizar a sincronização em ambiente controlado e conferir o resultado logo em seguida. Membros excluídos anteriormente são preservados no arquivo e podem ser recuperados pela opção "Recuperar membros excluídos".</p>
           </div>
         </div>
 
@@ -142,7 +165,7 @@
             <p>Verifique se você está com a extensão instalada e se o documento do Google Docs é o correto. Caso o problema persista, tente:</p>
             <ol>
               <li>Atualizar a página (F5);</li>
-              <li>Reabrir o painel pelo menu <strong>Extensões &gt; SDP &gt; Abrir painel lateral</strong>;</li>
+              <li>Reabrir o painel pelo menu <strong>SDP-OAB &gt; Abrir Painel Lateral</strong>;</li>
               <li>Sair e entrar novamente na sua conta Google;</li>
               <li>Verificar se o escopo de autorizações foi concedido.</li>
             </ol>
@@ -154,16 +177,30 @@
             <i class="material-icons">chevron_right</i> Como adicionar um participante que não aparece na lista de sugestões?
           </p>
           <div class="faq-answer">
-            <p>O autocomplete sugere apenas membros cadastrados no sistema. Se o participante não aparecer, acesse o <strong>Módulo de Membros</strong> e cadastre-o primeiro. Depois, volte ao Painel Lateral e digite novamente o nome.</p>
+            <p>O autocomplete sugere apenas membros cadastrados no sistema. Se o participante não aparecer:</p>
+            <ol>
+              <li>No Painel Lateral, abra o menu lateral direito (barra azul) e clique em <strong>Membros</strong>;</li>
+              <li>Cadastre o novo membro;</li>
+              <li>Volte ao Painel Lateral, selecione a sessão novamente e digite o nome no campo de participantes.</li>
+            </ol>
           </div>
         </div>
 
         <div class="faq-item">
           <p class="faq-question" onclick="toggleFaq(this)">
-            <i class="material-icons">chevron_right</i> Como encerrar uma votação ou coleta de nomes antes do tempo?
+            <i class="material-icons">chevron_right</i> Como encerrar uma votação antes do tempo?
           </p>
           <div class="faq-answer">
-            <p>No Painel Lateral, localize o botão correspondente (que estará vermelho, indicando atividade ativa) e clique em <strong>Encerrar votação</strong> ou <strong>Encerrar coleta de nomes</strong>. A atividade será interrompida imediatamente.</p>
+            <p>No Painel Lateral, com a ficha selecionada, o botão flutuante exibirá a opção <strong>Encerrar votação</strong> (em vermelho, indicando que a votação está ativa). Clique nele para encerrar imediatamente a votação da ficha. Apenas uma ficha pode estar com votação ativa por vez; ao iniciar votação em outra ficha, a anterior é encerrada automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> Como importar os nomes registrados no App de Pauta Virtual para o Painel Lateral?
+          </p>
+          <div class="faq-answer">
+            <p>No Painel Lateral, na seção <strong>Participantes</strong>, clique no ícone de download (seta para baixo). O sistema buscará os nomes registrados na aba de presença do App de Pauta Virtual e os adicionará à lista da sessão. Você pode revisar e remover nomes manualmente antes de enviar a lista para o documento.</p>
           </div>
         </div>
 
@@ -175,7 +212,7 @@
             <i class="material-icons">chevron_right</i> A Pauta Virtual mostra "Nenhuma sessão virtual ativa". O que significa?
           </p>
           <div class="faq-answer">
-            <p>Significa que o presidente da sessão ainda não iniciou a sessão virtual no Painel Lateral. Aguarde a ativação ou entre em contato com a mesa diretora para iniciar.</p>
+            <p>Significa que, no momento, não há nenhuma sessão do tipo <strong>Virtual</strong> dentro do período configurado (data/hora de início ≤ agora ≤ data/hora de término). A sessão virtual é criada no Módulo de Sessões com o tipo "Virtual" e a Data de Término. Se você acredita que deveria haver uma sessão ativa, entre em contato com a mesa diretora para verificar as datas e horários cadastrados.</p>
           </div>
         </div>
 
@@ -190,10 +227,25 @@
 
         <div class="faq-item">
           <p class="faq-question" onclick="toggleFaq(this)">
-            <i class="material-icons">chevron_right</i> Tentei votar, mas o botão "Confirmar voto" ficou desabilitado.
+            <i class="material-icons">chevron_right</i> Tentei votar, mas o botão "Confirmar voto" não funciona. O que fazer?
           </p>
           <div class="faq-answer">
-            <p>Certifique-se de que você selecionou seu nome na lista e escolheu uma opção de voto. Se ambos estiverem preenchidos e o botão continuar desabilitado, recarregue a página e tente novamente. Se o problema persistir, reporte à equipe de suporte.</p>
+            <p>Verifique os seguintes pontos:</p>
+            <ol>
+              <li>Se a aba <strong>Votação</strong> está exibindo um processo. Ela só é ativada quando o secretário inicia a votação de uma ficha (a ficha fica com o status "Votação Iniciada"). Se a aba mostrar "Nenhum processo em votação", aguarde a ativação.</li>
+              <li>Se você selecionou seu nome na lista e escolheu uma opção de voto.</li>
+              <li>Se a página está atualizada (o sistema verifica o período da sessão no momento do voto).</li>
+            </ol>
+            <p>Se o problema persistir, recarregue a página e tente novamente. Se ainda assim não funcionar, reporte à equipe de suporte.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> Por que a aba "Registrar Presença" não está disponível?
+          </p>
+          <div class="faq-answer">
+            <p>A aba <strong>Registrar Presença</strong> funciona apenas em sessões presenciais (não virtuais) e no dia da sessão. Se a sessão do dia for do tipo Virtual, o registro de presença é bloqueado pelo sistema. Se a sessão for presencial e a aba não estiver disponível, verifique se a data e o horário de início já foram atingidos e se o secretário iniciou a coleta.</p>
           </div>
         </div>
 
@@ -205,7 +257,7 @@
             <i class="material-icons">chevron_right</i> Como excluir um processo que foi cadastrado por engano?
           </p>
           <div class="faq-answer">
-            <p>No <strong>Módulo de Processos</strong>, localize o processo. Se ele não estiver vinculado a nenhuma pauta (ficha de votação), você poderá excluí-lo clicando no ícone de lixeira. Se estiver vinculado, primeiro remova-o da pauta ou exclua a ficha correspondente.</p>
+            <p>No <strong>Módulo de Processos</strong>, localize o processo. Se ele não estiver vinculado a nenhuma pauta (ficha de votação), você poderá excluí-lo clicando no ícone de lixeira. Se estiver vinculado, primeiro remova-o da pauta (excluindo a ficha correspondente no Módulo de Sessões) ou altere o vínculo antes de excluir.</p>
           </div>
         </div>
 
@@ -216,11 +268,12 @@
           <div class="faq-answer">
             <p>Após o upload do PDF, o sistema pergunta se você deseja gerar o resumo. Se você respondeu "Não" ou a janela não apareceu, você pode tentar novamente:</p>
             <ol>
-              <li>Abra o voto no modal de gerenciamento;</li>
+              <li>Abra o voto no gerenciador de votos;</li>
               <li>Remova o PDF anexado (clique no ícone de lixeira);</li>
               <li>Reanexe o PDF e aguarde a pergunta;</li>
               <li>Clique em <strong>Gerar resumo</strong>.</li>
             </ol>
+            <p>Se a IA estiver temporariamente indisponível, use a opção <strong>Usar outra IA</strong> para copiar o prompt e colar em uma ferramenta externa (ChatGPT, Claude, etc.), depois cole o resultado de volta.</p>
           </div>
         </div>
 
@@ -229,7 +282,64 @@
             <i class="material-icons">chevron_right</i> O que significa o status "Com vistas"?
           </p>
           <div class="faq-answer">
-            <p>O status "Com vistas" indica que um pedido de vista foi solicitado por um membro do colegiado e o julgamento do processo foi suspenso para análise. O sistema registra automaticamente essa movimentação no histórico e na ficha do processo.</p>
+            <p>O status "Com vistas" indica que um pedido de vista foi solicitado por um membro do colegiado e o julgamento do processo foi suspenso para análise. Ele é atribuído quando o secretário seleciona o expediente <strong>"Expediente voto não apreciado vista"</strong> na apuração e depois altera o status manualmente no Módulo de Processos. O sistema registra a movimentação no histórico automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> O que é a apuração automática de sessões virtuais?
+          </p>
+          <div class="faq-answer">
+            <p>É uma funcionalidade que permite apurar todas as fichas de uma sessão do tipo <strong>Virtual</strong> de uma só vez, a partir das respostas registradas no App de Pauta Virtual. No Módulo de Sessões, localize a sessão virtual e clique no ícone <strong>Apurar</strong> (analytics) no card da sessão. O sistema processará todas as fichas e gravará os resultados automaticamente. Fichas sem votos ou respostas registradas serão marcadas como "Julgamento adiado".</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> Excluí um evento do histórico. O status do processo é afetado?
+          </p>
+          <div class="faq-answer">
+            <p>Sim. Ao excluir o último evento do tipo "Andamento" no histórico do processo, o sistema recalcula automaticamente o status do processo com base nos eventos restantes. Se não houver nenhum evento que defina status, o campo fica vazio. Portanto, use essa exclusão com cautela.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> Como limpar do Drive os autos de processos não pautados?
+          </p>
+          <div class="faq-answer">
+            <p>No Módulo de Processos, abra o botão flutuante (FAB) e escolha <strong>Remover do Drive, processos não pautados</strong>. O sistema identificará os PDFs de autos de processos que não estão vinculados a nenhuma sessão vigente e os enviará para a lixeira. Use com cautela: a ação não pode ser desfeita.</p>
+          </div>
+        </div>
+
+        <!-- Subseção: Formulário Isolado de Voto -->
+        <h3 id="faq-formulario">Formulário Isolado de Voto</h3>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> O que é o Formulário Isolado de Voto?
+          </p>
+          <div class="faq-answer">
+            <p>É uma página acessada por um link direto presente no PDF da pauta gerada pelo sistema. Cada link contém o identificador da ficha de votação, permitindo que o relator junte seu relatório e voto, e que os demais membros consultem o relatório juntado, tudo sem precisar navegar pelo App de Pauta Virtual completo.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> Como acessar o Formulário Isolado pelo PDF da pauta?
+          </p>
+          <div class="faq-answer">
+            <p>Abra o PDF da pauta, localize o link <strong>[ver ou juntar relatório e voto]</strong> ao lado do processo desejado e clique nele. A página será aberta no navegador, já com a ficha de votação carregada. Se o link for acessado sem o identificador da ficha, será exibida uma mensagem de link inválido.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-question" onclick="toggleFaq(this)">
+            <i class="material-icons">chevron_right</i> É necessário fazer login para acessar o Formulário Isolado?
+          </p>
+          <div class="faq-answer">
+            <p>Não. O Formulário Isolado é acessível por qualquer pessoa com o link (que contém o identificador da ficha). Por isso, compartilhe o PDF da pauta apenas com pessoas autorizadas.</p>
           </div>
         </div>
       </section>

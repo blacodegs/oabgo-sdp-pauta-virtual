@@ -44,7 +44,7 @@
       <!-- ==================== SEÇÃO 1 ==================== -->
       <section id="introducao" class="section">
         <h2>1. Introdução</h2>
-        <p>A <strong>blacodegs</strong> desenvolveu o <strong>Sistema de Sessões</strong> (doravante "Sistema") como uma ferramenta auxiliar para a gestão de sessões de julgamento, pautas, votos e expedientes. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos as informações pessoais dos usuários que utilizam o Sistema, seja por meio do add-on do Google Workspace, do App de Pauta Virtual ou de qualquer outra interface integrada.</p>
+        <p>A <strong>blacodegs</strong> desenvolveu o <strong>Sistema de Sessões</strong> (doravante "Sistema") como uma ferramenta auxiliar para a gestão de sessões de julgamento, pautas, votos e expedientes. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos as informações pessoais dos usuários que utilizam o Sistema, seja por meio do add-on do Google Workspace, do App de Pauta Virtual, do Formulário Isolado de Voto ou de qualquer outra interface integrada.</p>
         <p>Estamos comprometidos com a transparência e com a proteção dos seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018) e demais legislações aplicáveis.</p>
         <p>Ao utilizar o Sistema, você declara ter lido e compreendido esta Política, concordando com os termos aqui estabelecidos. Caso não concorde com qualquer disposição, solicitamos que não utilize o Sistema.</p>
       </section>
@@ -56,7 +56,7 @@
         <h3>2.1 Dados fornecidos ativamente pelo usuário</h3>
         <ul>
           <li><strong>Nome completo</strong> – utilizado para identificação em listas de presença, votos, pautas e atas.</li>
-          <li><strong>E-mail institucional ou pessoal</strong> – utilizado para autenticação, registro de ações no histórico e comunicação.</li>
+          <li><strong>E-mail institucional ou pessoal</strong> – utilizado para autenticação (no add-on) e registro de ações no histórico. No App de Pauta Virtual, o e-mail não é solicitado; a identificação ocorre por seleção manual do nome.</li>
           <li><strong>Cargo ou função</strong> – utilizado para composição da mesa diretora, relatorias e identificação de funções nas sessões.</li>
           <li><strong>Gênero</strong> – utilizado apenas para adequação de pronomes e tratamento (ex.: "Relator" / "Relatora") em documentos oficiais.</li>
           <li><strong>Conteúdos inseridos</strong> – como textos de votos, expedientes, anotações, ementas e resumos, que são registrados nas fichas e documentos da sessão.</li>
@@ -64,15 +64,17 @@
 
         <h3>2.2 Dados coletados automaticamente</h3>
         <ul>
-          <li><strong>Dados de acesso</strong> – endereço IP, data e hora de acesso, tipo de dispositivo, navegador e sistema operacional, para fins de segurança e diagnóstico.</li>
-          <li><strong>Cookies e tecnologias similares</strong> – utilizamos cookies essenciais para manter a sessão do usuário e preferências de navegação (não utilizamos cookies para publicidade ou rastreamento externo).</li>
-          <li><strong>Logs de atividades</strong> – registro de ações realizadas no Sistema (como registrar presença, votar, editar processos, anexar PDFs), para fins de auditoria e histórico.</li>
+          <li><strong>Dados de sessão do Google Workspace</strong> – no add-on, o e-mail do usuário ativo é obtido para fins de identificação e registro no histórico de ações.</li>
+          <li><strong>Logs de atividades</strong> – registro das ações realizadas no Sistema (como registrar presença, votar, editar processos, anexar PDFs), incluindo data, hora e e-mail do usuário (quando autenticado), para fins de auditoria e histórico.</li>
+          <li><strong>Armazenamento local (localStorage)</strong> – no App de Pauta Virtual, utilizado para salvar preferências de interface e estado temporário de formulários.</li>
+          <li><strong>Cache de aplicação (Service Worker)</strong> – no App de Pauta Virtual, utilizado para armazenar temporariamente os arquivos estáticos do aplicativo (HTML, CSS, JS e imagens), permitindo o funcionamento offline básico.</li>
         </ul>
 
         <h3>2.3 Dados de terceiros integrados</h3>
         <ul>
-          <li><strong>Google Workspace</strong> – o Sistema é executado como um add‑on do Google Docs e Planilhas, utilizando as APIs do Google para leitura e escrita de documentos, planilhas e arquivos. O Google pode coletar dados conforme sua própria política de privacidade, e recomendamos sua leitura.</li>
-          <li><strong>Google Forms</strong> – quando formulários de votação ou lista de presença são gerados, as respostas são armazenadas em planilhas vinculadas, acessíveis apenas aos administradores do Sistema.</li>
+          <li><strong>Google Workspace</strong> – o Sistema é executado como um add-on do Google Docs e Planilhas, utilizando as APIs do Google para leitura e escrita de documentos, planilhas e arquivos. O Google pode coletar dados conforme sua própria política de privacidade, e recomendamos sua leitura.</li>
+          <li><strong>App de Pauta Virtual e Formulário Isolado de Voto</strong> – quando os membros registram presença ou votam por meio dessas interfaces, as respostas são armazenadas na aba <code>tabRespostas</code> da planilha de dados do Sistema, acessível apenas aos administradores.</li>
+          <li><strong>Google Gemini (Inteligência Artificial)</strong> – o Sistema utiliza a API do Google Gemini para gerar resumos automáticos de relatórios em PDF e para extrair informações de petições e imagens. O conteúdo enviado (texto extraído do PDF ou imagem) é processado pelo provedor exclusivamente para gerar a resposta solicitada e não é armazenado pelo Sistema além do necessário para a operação. O Google pode reter dados temporariamente conforme sua própria política de privacidade.</li>
         </ul>
 
         <h3>2.4 Escopos OAuth e permissões solicitadas</h3>
@@ -98,9 +100,14 @@
               <td>Salvar PDFs, relatórios e organizar arquivos em pastas específicas (Fichas, Pautas, etc.).</td>
             </tr>
             <tr>
+              <td><code>auth/drive.file</code></td>
+              <td>Acessar arquivos do Google Drive criados ou abertos pelo próprio Sistema</td>
+              <td>Permitir a manipulação de arquivos gerados pelo add-on sem exigir acesso amplo a todo o Drive do usuário.</td>
+            </tr>
+            <tr>
               <td><code>auth/script.external_request</code></td>
               <td>Fazer requisições HTTP para serviços externos</td>
-              <td>Comunicar-se com endpoints personalizados (ex.: API do App de Pauta Virtual, integrações com IA).</td>
+              <td>Comunicar-se com a API do Google Gemini (geração de resumos por IA) e com o endpoint do App de Pauta Virtual.</td>
             </tr>
             <tr>
               <td><code>auth/script.container.ui</code></td>
@@ -120,12 +127,7 @@
             <tr>
               <td><code>auth/script.send_mail</code></td>
               <td>Enviar e-mails em nome do usuário</td>
-              <td>Notificar participantes sobre sessões, votação e resultados (apenas com autorização explícita).</td>
-            </tr>
-            <tr>
-              <td><code>auth/forms</code></td>
-              <td>Acessar e gerenciar Google Forms</td>
-              <td>Criar e configurar formulários de votação e lista de presença integrados às sessões.</td>
+              <td>Escopo declarado para possibilitar o envio de notificações transacionais pelo Sistema. Atualmente, não há envio automatizado de e-mails em produção; o escopo é mantido para uso futuro.</td>
             </tr>
           </tbody>
         </table>
@@ -165,7 +167,8 @@
         <p>O Sistema não vende, aluga ou negocia seus dados pessoais. O compartilhamento ocorre apenas nas seguintes circunstâncias:</p>
         <ul>
           <li><strong>Com a instituição à qual o usuário está vinculado</strong> – quando o Sistema é utilizado em ambiente institucional (ex.: OAB-GO), os dados podem ser acessados pelos administradores e gestores daquela instituição, exclusivamente para fins de gestão e controle.</li>
-          <li><strong>Com provedores de serviços essenciais</strong> – como Google (para armazenamento de documentos e planilhas) e serviços de hospedagem, sempre sob contratos que garantam a confidencialidade e segurança dos dados.</li>
+          <li><strong>Com provedores de serviços essenciais</strong> – como Google (para armazenamento de documentos, planilhas e processamento de IA via Google Gemini) e serviços de hospedagem do App de Pauta Virtual (GitHub Pages, que serve apenas arquivos estáticos e não armazena dados de usuários), sempre sob contratos que garantam a confidencialidade e segurança dos dados.</li>
+          <li><strong>Com o Google Gemini</strong> – o conteúdo de PDFs e imagens enviados para geração de resumos ou extração de informações é processado exclusivamente para produzir a resposta solicitada e não é utilizado para outras finalidades pelo Sistema.</li>
           <li><strong>Por exigência legal ou judicial</strong> – quando houver ordem de autoridade competente, ou quando necessário para proteger direitos, segurança ou propriedade.</li>
         </ul>
         <p>Todos os terceiros com quem compartilhamos dados são contratualmente obrigados a manter a confidencialidade e a utilizar os dados apenas para as finalidades específicas.</p>
@@ -177,8 +180,10 @@
         <h3>6.1 Onde os dados são armazenados</h3>
         <ul>
           <li><strong>Google Drive</strong> – documentos, planilhas e arquivos PDF são armazenados em contas Google institucionais ou pessoais, conforme configuração do administrador.</li>
-          <li><strong>Google Sheets</strong> – os dados estruturados (membros, processos, sessões, votos) são mantidos em planilhas Google, com controle de acesso restrito.</li>
-          <li><strong>Servidores da Google</strong> – todo o processamento ocorre na infraestrutura do Google, que oferece elevados padrões de segurança e conformidade.</li>
+          <li><strong>Google Sheets</strong> – os dados estruturados (membros, processos, sessões, votos, histórico, respostas do app web) são mantidos em planilhas Google, com controle de acesso restrito.</li>
+          <li><strong>Aba tabCache</strong> – a planilha de dados possui uma aba específica (<code>tabCache</code>) utilizada para armazenar temporariamente textos extraídos de PDFs e resultados de IA durante o processamento assíncrono. Os dados são sobrescritos a cada nova requisição e podem ser limpos periodicamente pelo administrador.</li>
+          <li><strong>Servidores da Google</strong> – todo o processamento do add-on e da IA ocorre na infraestrutura do Google, que oferece elevados padrões de segurança e conformidade.</li>
+          <li><strong>GitHub Pages</strong> – os arquivos estáticos do App de Pauta Virtual (HTML, CSS, JS, imagens) são hospedados no GitHub Pages. Nenhum dado de usuário é armazenado nesse ambiente; a hospedagem serve apenas para entregar a interface ao navegador do usuário.</li>
         </ul>
 
         <h3>6.2 Medidas de segurança</h3>
@@ -187,6 +192,7 @@
           <li>Controle de acesso baseado em permissões (apenas administradores e membros autorizados têm acesso a dados sensíveis).</li>
           <li>Criptografia em trânsito (TLS/SSL) para todas as comunicações com o Sistema.</li>
           <li>Monitoramento de logs e atividades suspeitas.</li>
+          <li>Restrição do add-on ao público-alvo definido no Google Cloud (secretários do SDP).</li>
           <li>Treinamento e conscientização da equipe sobre boas práticas de segurança.</li>
         </ul>
         <p>Embora adotemos medidas robustas, nenhum sistema é 100% invulnerável. Em caso de incidente de segurança, notificaremos os usuários e as autoridades competentes dentro dos prazos legais.</p>
@@ -210,13 +216,14 @@
 
       <!-- ==================== SEÇÃO 8 ==================== -->
       <section id="cookies" class="section">
-        <h2>8. Cookies e tecnologias similares</h2>
-        <p>O Sistema utiliza cookies exclusivamente para fins de funcionamento essencial:</p>
+        <h2>8. Cookies, armazenamento local e cache</h2>
+        <p>O Sistema utiliza recursos de armazenamento no navegador exclusivamente para fins de funcionamento essencial:</p>
         <ul>
-          <li><strong>Cookies de sessão</strong> – para manter sua autenticação e preferências durante a navegação.</li>
-          <li><strong>Armazenamento local</strong> – para salvar temporariamente configurações de interface (ex.: aba ativa, estado de formulários).</li>
+          <li><strong>localStorage</strong> – no App de Pauta Virtual, utilizado para salvar preferências de interface (ex.: aba ativa) e estado temporário de formulários.</li>
+          <li><strong>Service Worker</strong> – no App de Pauta Virtual, utilizado para armazenar em cache os arquivos estáticos do aplicativo (HTML, CSS, JS e imagens), permitindo o funcionamento offline básico e o carregamento mais rápido.</li>
+          <li><strong>Cookies</strong> – o Sistema não utiliza cookies próprios para rastreamento, publicidade ou sessão. A autenticação do add-on é feita exclusivamente via conta Google, sem cookies próprios.</li>
         </ul>
-        <p>Não utilizamos cookies de rastreamento, publicidade ou terceiros. Você pode gerenciar ou desabilitar cookies nas configurações do seu navegador, embora isso possa comprometer algumas funcionalidades do Sistema.</p>
+        <p>Você pode gerenciar ou limpar o armazenamento local e o cache nas configurações do seu navegador, embora isso possa comprometer algumas funcionalidades do App de Pauta Virtual.</p>
       </section>
 
       <!-- ==================== SEÇÃO 9 ==================== -->
@@ -261,7 +268,7 @@
       </section>
 
       <footer class="content-footer">
-        <p>© 2026 blacodegs. Todos os direitos reservados. | Última atualização: <span id="dataAtualizacao">agosto de 2026</span></p>
+        <p>© 2026 blacodegs. Todos os direitos reservados. | Última atualização: <span id="dataAtualizacao">dezembro de 2026</span></p>
       </footer>
     </main>
   </div>
