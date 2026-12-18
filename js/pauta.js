@@ -523,8 +523,8 @@ function mvRenderLista(votos) {
     });
   }
 
-  html +=
-    '<div class="mv-btn-add-wrap"><button class="btn-oab-confirm" onclick="mvMostrarFormNovo()" style="font-size:11px"><i class="material-icons" style="font-size:15px">add</i> Adicionar voto</button></div>' +
+    html +=
+    '<div class="mv-btn-add-wrap" id="btnAddVotoSection"><button class="btn-oab-confirm" onclick="mvMostrarFormNovo()" style="font-size:11px"><i class="material-icons" style="font-size:15px">add</i> Adicionar voto</button></div>' +
     '<div class="mv-novo-card" id="mvNovoCard">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:11px;font-weight:700;color:var(--oab-azul-escuro);border-left:3px solid var(--oab-vermelho);padding-left:8px;text-transform:uppercase;letter-spacing:.05em">Novo voto</span><button class="modal-close tooltipped" data-position="bottom" title="Fechar formulário" onclick="mvFecharFormNovo()"><i class="material-icons">close</i></button></div>' +
             '<div class="mv-select-row">' +
@@ -654,7 +654,7 @@ function mvFecharFormNovo() {
 
   // Restaura o botão de adicionar ao fechar o formulário
   var btnAdd = document.getElementById('btnAddVotoSection');
-  if (btnAdd) btnAdd.style.display = 'block';
+  if (btnAdd) btnAdd.style.display = '';
 }
 
 function mvAnexarRelatorio(votoId) {

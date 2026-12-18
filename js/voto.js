@@ -128,6 +128,37 @@ function mvRenderLista(votos) {
   if (typeof M !== 'undefined' && M.Tooltip) {
     M.Tooltip.init(tooltips, { enterDelay: 200, exitDelay: 100 });
   }
+
+  // Restaura o botão "Adicionar voto" conforme o estado do formulário:
+  // form aberto → botão oculto; form fechado → botão visível (estado normal pós-salvar/cancelar).
+  // Usa display='' para respeitar o CSS de .mv-btn-add-wrap (block/flex/grid).
+  var cardNovo = document.getElementById('mvNovoCard');
+  var formAberto = cardNovo && cardNovo.style.display !== 'none';
+  var btnAdd = document.getElementById('btnAddVotoSection');
+  if (btnAdd) btnAdd.style.display = formAberto ? 'none' : '';
+
+}
+
+/**
+ * Sobrescreve mvMostrarLoadingLista() de pauta.js.
+ * A versão original grava em '#mvBody' (container do MODAL, em index.html).
+ * Nesta página standalone o container é '#mvListaContainer'.
+ * Mantém '#btnAddVotoSection' oculto durante o processamento — evita
+ * dupla inclusão enquanto o salvamento/upload está em curso.
+ *
+ * @param {string} [mensagem] Texto padrão: "Atualizando lista de votos…"
+ */
+function mvMostrarLoadingLista(mensagem) {
+  var body = document.getElementById('mvListaContainer');
+  if (!body) return;
+
+  body.innerHTML =
+    '<div class="estado loading" style="padding:32px 20px;">' +
+      '<i class="material-icons" style="font-size:32px;">autorenew</i>' +
+      '<p style="font-size:13px;">' + (mensagem || 'Atualizando lista de votos…') + '</p>' +
+    '</div>';
+
+  esconderBotaoAdicionar();
 }
 
 /**
