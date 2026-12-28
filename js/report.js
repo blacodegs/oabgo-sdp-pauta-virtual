@@ -11,11 +11,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   carregarRelatorio(ano);
 
-  try {
-    if (typeof M !== 'undefined') M.AutoInit();
-  } catch (err) {
-    console.warn('[report.js] M.AutoInit falhou:', err);
-  }
 });
 
 /* ── Bootstrap ───────────────────────────────────────────────── */
@@ -95,18 +90,15 @@ function renderRelatorio(dados) {
     renderMembros(dados) +
     renderProcuradores(dados) +
     renderProcessosApreciados(dados) +
-    '<div class="relatorio-rodape">' +
-      'Relatório gerado em ' + escHtml(dados.kpis.dataEmissaoExtenso || '') +
-      ' · SDP — Sistema de Defesa das Prerrogativas · OAB/GO' +
-    '</div>';
+    renderOutrosAnos(dados);
+
+  initScrollspy();
 }
 
 function renderBannerRelatorio(dados) {
   const k = dados.kpis;
   const titulo = document.getElementById('reportTitulo');
-  const meta = document.getElementById('reportMeta');
   if (titulo) titulo.textContent = 'Relatório de produção — ' + k.ano;
-  if (meta) meta.textContent = 'Emitido em ' + (k.dataEmissao || '');
 }
 
 /* ── KPIs (dashboard) ────────────────────────────────────────── */
@@ -123,33 +115,35 @@ function renderKpis(dados) {
   const pctProc = k.procuradoresAtivos > 0 ? k.procuradoresCom2Mais / k.procuradoresAtivos : 0;
 
   return '' +
-    '<section class="relatorio-secao">' +
-      '<h3 class="relatorio-secao-titulo">Resumo Executivo</h3>' +
-      '<div class="relatorio-kpis-dash">' +
+    '<section class="section" id="sec-kpis">' +
+      '<h2>Resumo Executivo</h2>' +
+      '<div class="legal-block">' +
+        '<div class="relatorio-kpis-dash">' +
 
-        kpiCardDuplo(k.totalApreciacoes, 'Apreciações',
-          'Deliberativo', k.apreciacoesDeliberativo, 'var(--oab-vermelho)', pctDelib,
-          'Pleno', k.apreciacoesPleno, 'var(--oab-azul)', pctPleno) +
+          kpiCardDuplo(k.totalApreciacoes, 'Apreciações',
+            'Deliberativo', k.apreciacoesDeliberativo, 'var(--oab-vermelho)', pctDelib,
+            'Pleno', k.apreciacoesPleno, 'var(--oab-azul)', pctPleno) +
 
-        kpiCardDuplo(k.processosDistintos, 'Processos distintos',
-          'Apreciados em ' + k.ano, k.processosDistintos, 'var(--oab-azul-md)', pctProcAno,
-          'Cadastrados desde 2023', k.totalProcessosCadastrados, 'var(--oab-grafite)', 1) +
+          kpiCardDuplo(k.processosDistintos, 'Processos distintos',
+            'Apreciados em ' + k.ano, k.processosDistintos, 'var(--oab-azul-md)', pctProcAno,
+            'Cadastrados desde 2023', k.totalProcessosCadastrados, 'var(--oab-grafite)', 1) +
 
-        kpiCardDuplo(k.totalSessoes, 'Sessões realizadas',
-          'Deliberativo', k.sessoesDeliberativo, 'var(--oab-vermelho)', pctSessDelib,
-          'Pleno', k.sessoesPleno, 'var(--oab-azul)', pctSessPleno) +
+          kpiCardDuplo(k.totalSessoes, 'Sessões realizadas',
+            'Deliberativo', k.sessoesDeliberativo, 'var(--oab-vermelho)', pctSessDelib,
+            'Pleno', k.sessoesPleno, 'var(--oab-azul)', pctSessPleno) +
 
-        kpiCardDuplo(k.relatoresAtivos, 'Relatores ativos',
-          'Relatores', k.relatoresAtivos, 'var(--oab-vermelho)', pctRelCad,
-          'Membros cadastrados', k.totalMembrosCadastrados, 'var(--oab-grafite)', 1) +
+          kpiCardDuplo(k.relatoresAtivos, 'Relatores ativos',
+            'Relatores', k.relatoresAtivos, 'var(--oab-vermelho)', pctRelCad,
+            'Membros cadastrados', k.totalMembrosCadastrados, 'var(--oab-grafite)', 1) +
 
-        kpiCardDuplo(k.membrosAtivos, 'Membros ativos',
-          'Ativos', k.membrosAtivos, 'var(--oab-azul)', pctMembCad,
-          'Cadastrados', k.totalMembrosCadastrados, 'var(--oab-grafite)', 1) +
+          kpiCardDuplo(k.membrosAtivos, 'Membros ativos',
+            'Ativos', k.membrosAtivos, 'var(--oab-azul)', pctMembCad,
+            'Cadastrados', k.totalMembrosCadastrados, 'var(--oab-grafite)', 1) +
 
-        kpiCardSimples(k.procuradoresAtivos, 'Procuradores ativos',
-          k.procuradoresCom2Mais + ' com 2+ sessões', pctProc) +
+          kpiCardSimples(k.procuradoresAtivos, 'Procuradores ativos',
+            k.procuradoresCom2Mais + ' com 2+ sessões', pctProc) +
 
+        '</div>' +
       '</div>' +
     '</section>';
 }
@@ -205,7 +199,7 @@ function kpiCardSimples(valorCentro, label, sub, pct) {
 function renderProducaoPorOrgao(dados) {
   const lista = dados.porOrgao || [];
   if (!lista.length) {
-    return '<section class="relatorio-secao"><h3 class="relatorio-secao-titulo">Produção por Órgão</h3><div class="relatorio-vazio">Sem dados.</div></section>';
+    return '<section class="section" id="sec-producao"><h2>Produção por Órgão</h2><div class="legal-block"><div class="relatorio-vazio">Sem dados.</div></div></section>';
   }
   let cards = '';
   lista.forEach(function (o) {
@@ -228,20 +222,22 @@ function renderProducaoPorOrgao(dados) {
           '<div class="relatorio-mini"><div class="v">' + o.apreciacoes + '</div><div class="l">Apreciações</div></div>' +
           '<div class="relatorio-mini"><div class="v">' + o.sessoesTotal + '</div><div class="l">Sessões</div></div>' +
         '</div>' +
-        '<table class="relatorio-tabela tabela-producao">' +
-          '<colgroup><col style="width:26%"><col style="width:18%"><col style="width:22%"><col style="width:34%"></colgroup>' +
-          '<thead><tr><th>Tipo de sessão</th><th class="num">Sessões</th><th class="num">Apreciações</th><th class="num">Média por sessão</th></tr></thead>' +
-          '<tbody>' + linhas + '</tbody>' +
-        '</table>' +
+        '<div class="tabela-scroll">' +
+          '<table class="tabela-producao">' +
+            '<colgroup><col style="width:26%"><col style="width:18%"><col style="width:22%"><col style="width:34%"></colgroup>' +
+            '<thead><tr><th>Tipo de sessão</th><th class="num">Sessões</th><th class="num">Apreciações</th><th class="num">Média por sessão</th></tr></thead>' +
+            '<tbody>' + linhas + '</tbody>' +
+          '</table>' +
+        '</div>' +
       '</div>';
   });
-  return '<section class="relatorio-secao"><h3 class="relatorio-secao-titulo">Produção por Órgão</h3><div class="relatorio-orgaos">' + cards + '</div></section>';
+  return '<section class="section" id="sec-producao"><h2>Produção por Órgão</h2><div class="legal-block"><div class="relatorio-orgaos">' + cards + '</div></div></section>';
 }
 
 /* ── Plurianual (SVG) ────────────────────────────────────────── */
 
 function renderPlurianual(dados) {
-  return '<section class="relatorio-secao"><h3 class="relatorio-secao-titulo">Apreciações por Ano e Órgão</h3>' + gerarSvgPlurianual(dados.plurianual) + '</section>';
+  return '<section class="section" id="sec-plurianual"><h2>Apreciações por Ano e Órgão</h2><div class="legal-block">' + gerarSvgPlurianual(dados.plurianual) + '</div></section>';
 }
 
 function gerarSvgPlurianual(pl) {
@@ -320,12 +316,12 @@ function renderRelatores(dados) {
         '</tr>';
     });
     corpo =
-      '<table class="relatorio-tabela">' +
+      '<table>' +
         '<thead><tr><th>Relator</th><th>Órgão(s)</th><th class="num">Apreciações</th><th class="num">%</th></tr></thead>' +
         '<tbody>' + linhas + '</tbody>' +
       '</table>';
   }
-  return '<section class="relatorio-secao"><h3 class="relatorio-secao-titulo">Relatores no Ano</h3>' + corpo + '</section>';
+  return '<section class="section" id="sec-relatores"><h2>Relatores no Ano</h2><div class="legal-block">' + corpo + '</div></section>';
 }
 
 /* ── Membros (dois blocos por órgão) ─────────────────────────── */
@@ -348,20 +344,22 @@ function renderMembros(dados) {
           '</tr>';
       });
       corpo =
-        '<table class="relatorio-tabela">' +
+        '<table>' +
           '<thead><tr><th>Membro</th><th>Atuação</th><th class="num">Sessões</th></tr></thead>' +
           '<tbody>' + linhas + '</tbody>' +
         '</table>';
     }
-    return '<h4 style="color:var(--oab-azul);font-size:13px;font-weight:800;margin:0 0 8px 0;">' + escHtml(titulo) + '</h4>' + corpo;
+    return '<h3>' + escHtml(titulo) + '</h3>' + corpo;
   }
 
   return '' +
-    '<section class="relatorio-secao">' +
-      '<h3 class="relatorio-secao-titulo">Membros Participantes</h3>' +
-      bloco('Órgão Deliberativo do SDP', m.deliberativo) +
-      '<div style="margin-top:24px;"></div>' +
-      bloco('Pleno do SDP', m.pleno) +
+    '<section class="section" id="sec-membros">' +
+      '<h2>Membros Participantes</h2>' +
+      '<div class="legal-block">' +
+        bloco('Órgão Deliberativo do SDP', m.deliberativo) +
+        '<div style="margin-top:24px;"></div>' +
+        bloco('Pleno do SDP', m.pleno) +
+      '</div>' +
     '</section>';
 }
 
@@ -383,12 +381,12 @@ function renderProcuradores(dados) {
         '</tr>';
     });
     corpo =
-      '<table class="relatorio-tabela">' +
+      '<table>' +
         '<thead><tr><th>Procurador</th><th class="num">Sessões</th><th class="num">%</th></tr></thead>' +
         '<tbody>' + linhas + '</tbody>' +
       '</table>';
   }
-  return '<section class="relatorio-secao"><h3 class="relatorio-secao-titulo">Procuradores Participantes</h3>' + corpo + '</section>';
+  return '<section class="section" id="sec-procuradores"><h2>Procuradores Participantes</h2><div class="legal-block">' + corpo + '</div></section>';
 }
 
 /* ── Processos apreciados ────────────────────────────────────── */
@@ -413,10 +411,122 @@ function renderProcessosApreciados(dados) {
         '</tr>';
     });
     corpo =
-      '<table class="relatorio-tabela">' +
+      '<table>' +
         '<thead><tr><th>Processo</th><th class="num">Apreciações</th><th>Detalhes</th></tr></thead>' +
         '<tbody>' + linhas + '</tbody>' +
       '</table>';
   }
-  return '<section class="relatorio-secao"><h3 class="relatorio-secao-titulo">Processos Apreciados no Ano</h3>' + corpo + '</section>';
+  return '<section class="section" id="sec-processos"><h2>Processos Apreciados no Ano</h2><div class="legal-block">' + corpo + '</div></section>';
+}
+
+/* ── Outros anos (navegação) ─────────────────────────────────── */
+
+function renderOutrosAnos(dados) {
+  const k = dados.kpis;
+  const anos = dados.anosDisponiveis || [];
+  const anoAtual = k.ano;
+
+  // Se só existe o ano atual, não mostra a seção
+  if (!anos.length) return '';
+
+  let botoes = '';
+  anos.forEach(function (ano) {
+    const ehAtual = (Number(ano) === Number(anoAtual));
+    if (ehAtual) {
+      botoes +=
+        '<span class="relatorio-ano-btn relatorio-ano-atual" aria-current="page">' +
+          ano +
+        '</span>';
+    } else {
+      botoes +=
+        '<a class="relatorio-ano-btn" href="report.html?ano=' + encodeURIComponent(ano) + '">' +
+          ano +
+        '</a>';
+    }
+  });
+
+  return '' +
+    '<section class="section" id="sec-outros-anos">' +
+      '<h2>Outros Anos</h2>' +
+      '<div class="legal-block">' +
+        '<div class="relatorio-anos">' + botoes + '</div>' +
+      '</div>' +
+    '</section>';
+}
+
+/**
+ * Inicializa o scrollspy da sidebar (espelha o JS do guide.html).
+ * Gera o navList a partir das .section / h2 / h3 do relatório e
+ * destaca o item ativo conforme a rolagem.
+ * Deve ser chamado após o HTML do relatório ser injetado no DOM.
+ */
+function initScrollspy() {
+  const navList = document.getElementById('navList');
+  const sections = document.querySelectorAll('.section');
+  if (!navList || !sections.length) return;
+
+  const items = [];
+  sections.forEach(section => {
+    const id = section.id;
+    const h2 = section.querySelector('h2');
+    if (h2) items.push({ id, text: h2.textContent, level: 2 });
+    section.querySelectorAll('h3').forEach(h3 => {
+      let h3Id = h3.id;
+      if (!h3Id) {
+        h3Id = h3.textContent.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        h3.id = h3Id;
+      }
+      items.push({ id: h3Id, text: h3.textContent, level: 3 });
+    });
+  });
+
+  let html = '';
+  items.forEach(item => {
+    html += '<li class="nav-item level-' + item.level + '"><a href="#' + item.id + '" data-target="' + item.id + '">' + escHtml(item.text) + '</a></li>';
+  });
+  navList.innerHTML = html;
+
+  const navLinks = navList.querySelectorAll('a');
+
+  function updateActiveLink(id) {
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('data-target') === id);
+    });
+  }
+
+  function onScroll() {
+    let currentId = null;
+    let minDist = Infinity;
+    const targets = document.querySelectorAll('.section h2, .section h3');
+    targets.forEach(el => {
+    // o item de nível 2 do menu usa o id da section, não do h2
+    const id = el.tagName === 'H2' ? el.closest('.section').id : el.id;
+    if (!id) return;
+      const rect = el.getBoundingClientRect();
+      const dist = Math.abs(rect.top);
+      if (dist < minDist) { minDist = dist; currentId = id; }
+    });
+    if (currentId) updateActiveLink(currentId);
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => { onScroll(); ticking = false; });
+      ticking = true;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-target');
+      const target = document.getElementById(targetId);
+      if (target) { updateActiveLink(targetId); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  const firstSection = document.querySelector('.section');
+  if (firstSection) updateActiveLink(firstSection.id);
+  setTimeout(onScroll, 150);
 }

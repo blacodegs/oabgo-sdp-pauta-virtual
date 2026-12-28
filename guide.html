@@ -730,12 +730,13 @@
         const scrollTop = window.scrollY + 80;
 
         targets.forEach(el => {
-          if (!el.id) return;
+          const id = el.tagName === 'H2' ? el.closest('.section').id : el.id;
+          if (!id) return;
           const rect = el.getBoundingClientRect();
           const dist = Math.abs(rect.top);
           if (dist < minDist) {
             minDist = dist;
-            currentId = el.id;
+            currentId = id;
           }
         });
 
