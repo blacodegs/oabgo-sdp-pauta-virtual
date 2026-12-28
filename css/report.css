@@ -1,0 +1,129 @@
+/* ══════════════════════════════════════════════════════════════
+   report.css — SDP-OAB/GO
+   Regras específicas do Relatório de Produção.
+   Reaproveita style.css (variáveis, header, banner, container,
+   botões, estados, toast, modal, rodapé). Não duplica o global.
+══════════════════════════════════════════════════════════════ */
+
+/* ── Seções ─────────────────────────────────────────────────── */
+.relatorio-secao {
+    background: var(--oab-branco); border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,.07);
+    margin-bottom: 20px; page-break-inside: avoid;
+}
+
+.relatorio-secao-titulo {
+    font-weight: 700; color: var(--oab-azul-escuro); border-left: 4px solid var(--oab-vermelho); padding-left: 10px;
+    font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 16px 0;
+}
+
+/* ── KPIs — Dashboard com anéis SVG ─────────────────────────── */
+.relatorio-kpis-dash { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px }
+
+.relatorio-kpi-dash {
+    display: flex; align-items: center; gap: 16px; background: var(--oab-branco); border: 1px solid var(--oab-cinza-bg);
+    border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,.06); transition: transform .18s ease, box-shadow .18s ease;
+}
+.relatorio-kpi-dash:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.10) }
+
+.kpi-anel-wrap { position: relative; width: 84px; height: 84px; flex-shrink: 0 }
+.kpi-anel { width: 84px; height: 84px; display: block }
+.kpi-anel-valor {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: var(--oab-azul-escuro); line-height: 1;
+}
+.kpi-info { min-width: 0 }
+.kpi-info-label { font-size: 13px; font-weight: 700; color: var(--oab-cinza-label); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px }
+.kpi-info-sub { font-size: 13px; color: var(--oab-cinza-forte); line-height: 1.4 }
+.kpi-legenda { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--oab-cinza-forte) }
+.kpi-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0 }
+.kpi-legenda-num { font-weight: 800; color: var(--oab-grafite) }
+
+/* ── Grid de órgãos ─────────────────────────────────────────── */
+.relatorio-orgaos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px }
+
+.relatorio-orgao-card { border: 1px solid var(--oab-cinza-bg); border-radius: 10px; padding: 16px; background: var(--oab-branco) }
+.relatorio-orgao-card h4 { margin: 0 0 12px 0; color: var(--oab-azul); font-size: 14px; font-weight: 800 }
+.relatorio-orgao-metricas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px }
+.relatorio-mini { background: var(--oab-cinza-suave); border-radius: 8px; padding: 8px 12px; min-width: 90px }
+.relatorio-mini .v { font-size: 18px; font-weight: 800; color: var(--oab-azul-escuro) }
+.relatorio-mini .l { font-size: 10px; font-weight: 700; color: var(--oab-cinza-label); text-transform: uppercase }
+
+/* ── Tabelas ────────────────────────────────────────────────── */
+.relatorio-tabela { width: 100%; border-collapse: collapse; font-size: 12px }
+
+.relatorio-tabela th {
+    background: var(--oab-azul); color: var(--oab-branco); padding: 7px 10px; text-align: left;
+    font-size: 10px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700;
+}
+.relatorio-tabela td { padding: 6px 10px; border-bottom: 1px solid var(--oab-cinza-suave); color: var(--oab-cinza-txt) }
+.relatorio-tabela tr:last-child td { border-bottom: none }
+.relatorio-tabela tr:nth-child(even) td { background: var(--oab-cinza-suave) }
+.relatorio-tabela .num { text-align: right; font-variant-numeric: tabular-nums }
+
+.tabela-producao th, .tabela-producao td { word-break: normal }
+.tabela-producao thead th:last-child { white-space: nowrap }
+
+/* ── Chips (escopados ao relatório) ─────────────────────────── */
+.chip-base {
+    display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px;
+    font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap; gap: 4px;
+    border: 1px solid transparent;
+}
+
+.chip-suave-blue { background: var(--oab-branco); color: var(--oab-azul); border-color: var(--oab-azul) }
+
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 4px }
+.chips-wrap .chip-base { white-space: normal }
+
+/* ── SVG / estados ──────────────────────────────────────────── */
+.relatorio-svg { width: 100%; height: auto; display: block }
+
+.relatorio-vazio { text-align: center; padding: 30px; color: var(--oab-cinza-md); font-size: 12px }
+.relatorio-rodape { text-align: center; padding: 16px; color: var(--oab-cinza-label); font-size: 11px }
+
+/* ── FAB de impressão (Materialize + identidade visual) ─────── */
+.relatorio-fab-wrap { position: fixed; right: 24px; bottom: 24px; z-index: 200 }
+
+.relatorio-fab-wrap .btn-floating {
+    display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px;
+    border-radius: 50%; cursor: pointer; border: 2px solid var(--oab-vermelho);
+    background: var(--oab-vermelho); color: var(--oab-branco); box-shadow: 0 4px 12px rgba(0,0,0,.20);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    text-decoration: none;
+}
+.relatorio-fab-wrap .btn-floating:hover {
+    transform: translateY(-2px) scale(1.05); background: var(--oab-branco);
+    color: var(--oab-vermelho); box-shadow: 0 6px 18px rgba(0,0,0,.28);
+}
+.relatorio-fab-wrap .btn-floating .material-icons { font-size: 26px; line-height: 1; color: var(--oab-branco) }
+.relatorio-fab-wrap .btn-floating:hover .material-icons { color: var(--oab-vermelho) }
+
+/* ── Responsividade ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .relatorio-secao { padding: 16px; }
+  .relatorio-tabela { font-size: 11px;
+    }
+  .relatorio-tabela th, .relatorio-tabela td { padding: 6px 6px; }
+  .chips-wrap .chip-base { font-size: 9px;
+    padding: 2px 8px; }
+  .relatorio-kpi-dash { padding: 12px 14px; gap: 12px;
+    }
+  .kpi-anel-wrap, .kpi-anel { width: 72px; height: 72px; }
+  .kpi-anel-valor { font-size: 19px; };
+}
+/* ── Impressão ──────────────────────────────────────────────── */
+@media print {
+    @page { margin: 0; }
+  body { margin: 1cm; background: var(--oab-branco);
+    }
+  .relatorio-fab-wrap { display: none !important; }
+  .relatorio-secao { box-shadow: none; border: 1px solid #ddd;
+    }
+  .relatorio-kpi-dash { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid;
+    }
+  .relatorio-kpi-dash: hover { transform: none; box-shadow: none;
+    }
+  .relatorio-tabela tr { page-break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important; };
+}

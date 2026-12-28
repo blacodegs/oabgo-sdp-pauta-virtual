@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de produção — SDP OABGO</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="oab-header">
+    <img class="oab-logo" src="https://www.oabgo.org.br/wp-content/themes/oab/images/logo.png" alt="OAB Goiás">
+    <span class="oab-header-title">SISTEMA DE DEFESA DAS PRERROGATIVAS</span>
+  </header>
+
+  <!-- BANNER -->
+  <div class="presenca-banner">
+    <div class="presenca-banner-inner">
+      <div class="presenca-brasao">
+        <img class="brasao-img" src="https://www.oabgo.org.br/wp-content/themes/oab/images/logo.png" alt="OAB Goiás">
+      </div>
+      <div class="presenca-banner-texto">
+        <p class="presenca-instancia">ORDEM DOS ADVOGADOS DO BRASIL — SECCIONAL GOIÁS</p>
+        <h1 class="presenca-titulo" id="reportTitulo">Relatório de produção</h1>
+        <p class="presenca-data" id="reportMeta"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <main class="main-container">
+    <div id="reportConteudo">
+      <div class="estado loading">
+        <i class="material-icons">autorenew</i>
+        <p>Carregando relatório…</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FAB de impressão -->
+  <div class="fixed-action-btn relatorio-fab-wrap">
+    <a class="btn-floating btn-large relatorio-fab-print" onclick="window.print()" title="Imprimir / Salvar PDF" aria-label="Imprimir ou salvar em PDF">
+      <i class="material-icons">picture_as_pdf</i>
+    </a>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- MODAL DE ALERTA -->
+  <div class="modal-overlay" id="modalAlerta">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-eyebrow">Aviso</span>
+          <h5 id="alertaTitulo">Atenção</h5>
+        </div>
+        <button class="modal-close" onclick="fecharModal('modalAlerta')">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+      <div class="modal-body" style="padding:24px;text-align:center;">
+        <p id="alertaMensagem" style="font-size:14px;color:var(--oab-cinza-txt);margin:0;"></p>
+      </div>
+      <div class="modal-footer-bar">
+        <button class="btn-oab-confirm" onclick="fecharModal('modalAlerta')">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ (espelhado do index.html) -->
+  <footer class="oab-footer-nav">
+    <div style="max-width:940px; margin:0 auto; padding:0 16px;">
+      <img id="logoRodape" alt="OAB Goiás" style="height:80px; display:block; margin:0 auto 12px;">
+      <div style="display:flex; justify-content:center; gap:24px; flex-wrap:wrap; font-size:13px; font-weight:600;">
+        <a href="guide.html" style="color:var(--oab-azul); text-decoration:none;">Guia do Usuário</a>
+        <a href="support.html" style="color:var(--oab-azul); text-decoration:none;">Suporte</a>
+        <a href="privacy.html" style="color:var(--oab-azul); text-decoration:none;">Política de Privacidade</a>
+        <a href="terms.html" style="color:var(--oab-azul); text-decoration:none;">Termos de Uso</a>
+      </div>
+      <p style="margin:12px 0 0; font-size:11px; color:var(--oab-cinza-label);">
+        © 2026 blacodegs. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+  <script src="js/report.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
