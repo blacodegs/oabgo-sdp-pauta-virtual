@@ -320,3 +320,35 @@ window.addEventListener('resize', configurarBotaoInstalacao);
 function mostrarModalIos() {
   document.getElementById('modalInstalarIos').classList.add('ativo');
 }
+
+/* ══════════════════════════════════════════════════════════════
+   SIDEBAR MOBILE — toggle do drawer
+   Em telas estreitas, a sidebar vira um drawer. O botão
+   hambúrguer (`.sidebar-toggle`) alterna a classe
+   `body.sidebar-aberta`. O overlay escuro e os links da nav
+   fecham o drawer.
+══════════════════════════════════════════════════════════════ */
+
+function toggleSidebar() {
+  document.body.classList.toggle('sidebar-aberta');
+}
+
+function fecharSidebar() {
+  document.body.classList.remove('sidebar-aberta');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  // Fecha o drawer ao clicar no overlay
+  var overlay = document.querySelector('.sidebar-overlay');
+  if (overlay) overlay.addEventListener('click', fecharSidebar);
+
+  // Fecha o drawer ao clicar em um link da navegação (em telas estreitas)
+  var navLinks = document.querySelectorAll('.sidebar-nav a');
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.matchMedia('(max-width: 820px)').matches) {
+        fecharSidebar();
+      }
+    });
+  });
+});
