@@ -136,8 +136,8 @@ function renderKpis(dados) {
             'Relatores', k.relatoresAtivos, 'var(--oab-vermelho)', pctRelCad,
             'Membros cadastrados', k.totalMembrosCadastrados, 'var(--oab-grafite)', 1) +
 
-          kpiCardDuplo(k.membrosAtivos, 'Membros ativos',
-            'Ativos', k.membrosAtivos, 'var(--oab-azul)', pctMembCad,
+          kpiCardDuplo(k.membrosAtivos, 'Membros votantes',
+            'Votantes', k.membrosAtivos, 'var(--oab-azul)', pctMembCad,
             'Cadastrados', k.totalMembrosCadastrados, 'var(--oab-grafite)', 1) +
 
           kpiCardSimples(k.procuradoresAtivos, 'Procuradores ativos',
@@ -237,7 +237,7 @@ function renderProducaoPorOrgao(dados) {
 /* ── Plurianual (SVG) ────────────────────────────────────────── */
 
 function renderPlurianual(dados) {
-  return '<section class="section" id="sec-plurianual"><h2>Apreciações por Ano e Órgão</h2><div class="legal-block">' + gerarSvgPlurianual(dados.plurianual) + '</div></section>';
+  return '<section class="section" id="sec-plurianual"><h2>Apreciações por Ano</h2><div class="legal-block">' + gerarSvgPlurianual(dados.plurianual) + '</div></section>';
 }
 
 function gerarSvgPlurianual(pl) {
@@ -321,7 +321,7 @@ function renderRelatores(dados) {
         '<tbody>' + linhas + '</tbody>' +
       '</table>';
   }
-  return '<section class="section" id="sec-relatores"><h2>Relatores no Ano</h2><div class="legal-block">' + corpo + '</div></section>';
+  return '<section class="section" id="sec-relatores"><h2>Produção dos relatores</h2><div class="legal-block">' + corpo + '</div></section>';
 }
 
 /* ── Membros (dois blocos por órgão) ─────────────────────────── */
@@ -354,7 +354,7 @@ function renderMembros(dados) {
 
   return '' +
     '<section class="section" id="sec-membros">' +
-      '<h2>Membros Participantes</h2>' +
+      '<h2>Participação dos membros</h2>' +
       '<div class="legal-block">' +
         bloco('Órgão Deliberativo do SDP', m.deliberativo) +
         '<div style="margin-top:24px;"></div>' +
@@ -454,79 +454,62 @@ function renderOutrosAnos(dados) {
     '</section>';
 }
 
-/**
- * Inicializa o scrollspy da sidebar (espelha o JS do guide.html).
- * Gera o navList a partir das .section / h2 / h3 do relatório e
- * destaca o item ativo conforme a rolagem.
- * Deve ser chamado após o HTML do relatório ser injetado no DOM.
- */
+/** Monta o menu lateral e destaca a seção visível abaixo do cabeçalho fixo. */
 function initScrollspy() {
   const navList = document.getElementById('navList');
-  const sections = document.querySelectorAll('.section');
-  if (!navList || !sections.length) return;
+  const header = document.getElementById('reportHeader');
+  const sections = document.querySelectorAll('#reportConteudo .section');
+  if (!navList || !header || !sections.length) return;
 
-  const items = [];
+  const alvos = [];
   sections.forEach(section => {
-    const id = section.id;
     const h2 = section.querySelector('h2');
-    if (h2) items.push({ id, text: h2.textContent, level: 2 });
-    section.querySelectorAll('h3').forEach(h3 => {
-      let h3Id = h3.id;
-      if (!h3Id) {
-        h3Id = h3.textContent.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-        h3.id = h3Id;
-      }
-      items.push({ id: h3Id, text: h3.textContent, level: 3 });
+    if (h2) alvos.push({ el: section, texto: h2.textContent, nivel: 2 });
+    section.querySelectorAll('h3').forEach((h3, i) => {
+      h3.id = section.id + '-' + i;
+      alvos.push({ el: h3, texto: h3.textContent, nivel: 3 });
     });
   });
 
-  let html = '';
-  items.forEach(item => {
-    html += '<li class="nav-item level-' + item.level + '"><a href="#' + item.id + '" data-target="' + item.id + '">' + escHtml(item.text) + '</a></li>';
-  });
-  navList.innerHTML = html;
+  navList.innerHTML = alvos.map(a =>
+    '<li class="nav-item level-' + a.nivel + '"><a href="#' + a.el.id + '">' + escHtml(a.texto) + '</a></li>'
+  ).join('');
 
-  const navLinks = navList.querySelectorAll('a');
+  const links = navList.querySelectorAll('a');
 
-  function updateActiveLink(id) {
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('data-target') === id);
-    });
+  function marcar(id) {
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
   }
 
   function onScroll() {
-    let currentId = null;
-    let minDist = Infinity;
-    const targets = document.querySelectorAll('.section h2, .section h3');
-    targets.forEach(el => {
-    // o item de nível 2 do menu usa o id da section, não do h2
-    const id = el.tagName === 'H2' ? el.closest('.section').id : el.id;
-    if (!id) return;
-      const rect = el.getBoundingClientRect();
-      const dist = Math.abs(rect.top);
-      if (dist < minDist) { minDist = dist; currentId = id; }
+    const linha = header.offsetHeight + 40;
+    let atual = alvos[0].el.id;
+    alvos.forEach(a => {
+      if (a.el.getBoundingClientRect().top <= linha) atual = a.el.id;
     });
-    if (currentId) updateActiveLink(currentId);
+    // no fim da página, destaca o último item
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      atual = alvos[alvos.length - 1].el.id;
+    }
+    marcar(atual);
   }
 
   let ticking = false;
   window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => { onScroll(); ticking = false; });
-      ticking = true;
-    }
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => { onScroll(); ticking = false; });
   });
 
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
+  links.forEach(link => {
+    link.addEventListener('click', e => {
       e.preventDefault();
-      const targetId = link.getAttribute('data-target');
-      const target = document.getElementById(targetId);
-      if (target) { updateActiveLink(targetId); target.scrollIntoView({ behavior: 'smooth' }); }
+      const alvo = document.getElementById(link.getAttribute('href').slice(1));
+      if (!alvo) return;
+      if (typeof fecharSidebar === 'function') fecharSidebar();
+      alvo.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
-  const firstSection = document.querySelector('.section');
-  if (firstSection) updateActiveLink(firstSection.id);
-  setTimeout(onScroll, 150);
+  onScroll();
 }

@@ -337,18 +337,11 @@ function fecharSidebar() {
   document.body.classList.remove('sidebar-aberta');
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-  // Fecha o drawer ao clicar no overlay
-  var overlay = document.querySelector('.sidebar-overlay');
-  if (overlay) overlay.addEventListener('click', fecharSidebar);
+// Delegação: cobre também os links da nav gerados depois do carregamento
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.sidebar-overlay, .sidebar-nav a')) fecharSidebar();
+});
 
-  // Fecha o drawer ao clicar em um link da navegação (em telas estreitas)
-  var navLinks = document.querySelectorAll('.sidebar-nav a');
-  navLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      if (window.matchMedia('(max-width: 820px)').matches) {
-        fecharSidebar();
-      }
-    });
-  });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') fecharSidebar();
 });
